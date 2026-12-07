@@ -159,6 +159,20 @@ body {
     color: #fff;
 }
 
+.download-button.tertiary {
+    background-color: transparent;
+    border: 1px solid #9e9e9e;
+    color: #333;
+}
+
+.download-button.tertiary:hover {
+    background-color: #b8b8b8;
+}
+
+.download-button.tertiary:active {
+    background-color: #b8b8b8;
+}
+
 /* Primary hover + pressed: lighter black */
 .download-button.primary:hover {
     background-color: #333;
