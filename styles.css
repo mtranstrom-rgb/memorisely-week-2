@@ -1,5 +1,7 @@
 /* ============================================
-   Base reset
+   1. RESET
+   Removes browser default spacing; padding
+   counts inside element width (border-box)
    ============================================ */
 * {
     margin: 0;
@@ -7,9 +9,11 @@
     box-sizing: border-box;
 }
 
-/* --------------------------------------------
-   Page layout
-   -------------------------------------------- */
+/* ============================================
+   2. PAGE
+   Inter font, warm off-white background,
+   content centered on screen
+   ============================================ */
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: #f7f7f4;
@@ -20,10 +24,10 @@ body {
     padding: 20px;
 }
 
-/* --------------------------------------------
-   Cards container
-   Horizontal row, 24px gap, centered
-   -------------------------------------------- */
+/* ============================================
+   3. CARDS ROW
+   Cards sit side by side, 24px apart
+   ============================================ */
 .cards-container {
     display: flex;
     flex-direction: row;
@@ -33,10 +37,11 @@ body {
     align-items: flex-start;
 }
 
-/* --------------------------------------------
-   Single pricing card
-   Fixed width 320px, min-height 380px
-   -------------------------------------------- */
+/* ============================================
+   4. PRICING CARD
+   320px wide, min 380px tall, light beige,
+   4px corners, 16px inner padding
+   ============================================ */
 .card {
     display: flex;
     flex-direction: column;
@@ -53,7 +58,7 @@ body {
     flex-direction: column;
 }
 
-/* Card typography */
+/* Plan name (22px, dark text) */
 .card-title {
     font-size: 22px;
     line-height: 28px;
@@ -62,6 +67,7 @@ body {
     margin-bottom: 8px;
 }
 
+/* Price wrapper: amount and period share a baseline */
 .card-price {
     font-size: 20px;
     color: rgba(38, 37, 30, 0.5);
@@ -69,28 +75,32 @@ body {
     align-items: baseline;
 }
 
+/* Price amount, e.g. "$20" (50% opacity text) */
 .card-price-amount {
     font-size: 22px;
     font-weight: 400;
     color: rgba(38, 37, 30, 0.5);
 }
 
+/* Price period, e.g. "/mo." (smaller) */
 .card-price-period {
     font-size: 14px;
     color: rgba(38, 37, 30, 0.5);
 }
 
+/* Space between feature list and button */
 .card-content {
     margin-bottom: 32px;
 }
 
+/* Intro line, e.g. "Includes:" (muted) */
 .includes-text {
     font-size: 16px;
     color: rgba(38, 37, 30, 0.5);
     margin: 16px 0px;
 }
 
-/* Feature list: no bullets, checkmark + text per row */
+/* Feature list: no bullets; checkmark + text per row */
 .features-list {
     list-style: none;
     padding: 0;
@@ -104,6 +114,7 @@ body {
     color: #26251e;
 }
 
+/* Checkmark icon (10px gap before text) */
 .checkmark {
     color: #26251e;
     font-size: 14px;
@@ -111,10 +122,14 @@ body {
     font-weight: 400;
 }
 
-/* --------------------------------------------
-   Buttons
-   Pill shape; .secondary = light, .primary = dark
-   -------------------------------------------- */
+/* ============================================
+   5. BUTTONS
+   Pill shape. Variants:
+   default/.secondary = light, .primary = dark,
+   .tertiary = outlined
+   ============================================ */
+
+/* Base button (also the light/secondary look) */
 .download-button {
     margin-top: auto;
     width: fit-content;
@@ -129,6 +144,7 @@ body {
     transition: background-color 0.2s ease;
 }
 
+/* Base hover + pressed: slightly darker */
 .download-button:hover {
     background-color: #D8D6CE;
 }
@@ -137,11 +153,13 @@ body {
     background-color: #D8D6CE;
 }
 
+/* Primary: dark fill, white text */
 .download-button.primary {
     background-color: #111;
     color: #fff;
 }
 
+/* Primary hover + pressed: lighter black */
 .download-button.primary:hover {
     background-color: #333;
 }
@@ -150,12 +168,14 @@ body {
     background-color: #333;
 }
 
+/* Tertiary: transparent with thin border (not used yet) */
 .download-button.tertiary {
     background-color: transparent;
     border: 1px solid #c2c1ba;
     color: #333;
 }
 
+/* Tertiary hover + pressed: light grey fill */
 .download-button.tertiary:hover {
     background-color: #dbdbd7;
 }
@@ -163,10 +183,12 @@ body {
 .download-button.tertiary:active {
     background-color: #dbdbd7;
 }
-/* --------------------------------------------
-   Page label (top banner)
-   Fixed, centered, light shadow
-   -------------------------------------------- */
+
+/* ============================================
+   6. PAGE LABEL
+   White pill fixed at top center with a
+   soft shadow; stays put when scrolling
+   ============================================ */
 .page-label {
     position: fixed;
     top: 16px;
@@ -180,6 +202,7 @@ body {
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 
+/* Bold part of the label */
 .page-label strong {
     color: #333;
 }
